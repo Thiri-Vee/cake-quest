@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday cake quest</title>
+<meta name="claude:search" content="A small birthday mini game in a butter cream and forest green editorial style. Pick one of four cake photos and a player (bear, panda or golden retriever), race a little car to grab 26 coffees while dodging cones and traffic, then blow out the candle and open an envelope with a personal letter. Looks like a calm boutique bakery website with big serif headlines and pill buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="wrap" aria-label="Progress">
+  <div class="logo">cake quest</div>
+  <div class="steps"><span id="st1"><b>Flavour</b></span><span id="st2">Play</span><span id="st3">Wish</span></div>
+</nav>
+
+<!-- ============ SCREEN 1 : PICK ============ -->
+<section class="screen on" id="s1">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Made for One and Only Poolay ❤️</p>
+      <h1>Another year,<br>Let’s make it <em>fun game.</em></h1>
+      <p class="lead">Choose your cake, pick a little driver, and race to grab 26 coffees on the road. Then you get to make a wish.</p>
+      <div class="ctas"><a class="btn" href="#pick" id="toPick">Pick your cake →</a><button class="btn line" id="quick">Just play</button></div>
+    </div>
+    <div class="show" id="cakePrev"></div>
+  </div>
+
+  <div class="band" id="pick">
+    <div class="wrap">
+      <div class="head"><h2>Pick your <em>flavour</em></h2><p>Your car gets painted in your cake’s colour, and the cake waits at the finish line.</p></div>
+      <div class="cards" id="flavours"></div>
+      <div class="players">
+        <div class="head"><h2>Pick your <em>driver</em></h2><p>Swipe left or right to choose who takes the wheel.</p></div>
+        <div class="drivers" id="critters" tabindex="0" aria-label="Drivers, scroll left or right"></div>
+        <div class="dnav"><button id="dPrev" aria-label="Previous driver">←</button><div class="dots" id="dots"></div><button id="dNext" aria-label="Next driver">→</button></div>
+      </div>
+      <div class="go"><button class="btn light" id="start">Start the game →</button><span id="choice"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 2 : PLAY ============ -->
+<section class="screen" id="s2">
+  <div class="wrap">
+    <div class="playhead">
+      <h2>Grab 26 <em>coffees.</em></h2>
+      <div class="meter"><div class="lbl"><span>Coffees</span><span id="barText">0 / 26</span></div><div class="track"><i id="barFill"></i></div></div>
+      <button class="btn line" id="back">← Back</button>
+    </div>
+    <div class="stage">
+      <canvas id="game"></canvas>
+      <div class="overlay" id="ready"><div><h3>Ready when <em>you</em> are.</h3><p>Switch lanes to grab the coffees. Cones and other cars cost you one, so steer clear.</p><button class="btn light" id="play">Let’s go →</button></div></div>
+    </div>
+    <div class="legend"><span><i class="sw"></i>Coffee adds one</span><span><i class="sw d"></i>Cones and cars take one away</span><span>Tap left or right, swipe, or use the arrow keys</span></div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 3 : WISH (cake card) ============ -->
+<section class="screen" id="s3">
+  <div class="card3">
+    <h1>Make a wish, <em>Poolay</em></h1>
+    <p class="sub" id="endMsg"></p>
+    <div class="stage3" id="cakeEnd"></div>
+    <div class="acts">
+      <button class="btn" id="blow">Blow the candle</button>
+      <div class="row"><button class="btn line" id="reopen">Read my letter</button><button class="btn line" id="again">Play again</button></div>
+    </div>
+    <span id="endText" hidden></span>
+  </div>
+</section>
+<div class="modal" id="env" hidden role="dialog" aria-modal="true" aria-label="A letter for you">
+  <div class="stagebox">
+    <div class="env" id="envStage">
+      <button class="envelope" id="envelope" aria-label="Open the envelope">
+        <span class="e-shadow"></span><span class="e-back"></span>
+        <span class="e-paper"><b id="peek"></b><i></i><i></i><i style="width:70%"></i></span>
+        <span class="e-pocket"></span><span class="e-flap"></span><span class="e-seal">H</span>
+      </button>
+      <p class="env-hint">Tap the envelope to open it</p>
+    </div>
+    <article class="letter" id="letter" aria-live="polite">
+      <p class="l-to" id="lTo"></p>
+      <p class="l-body" id="lBody"></p>
+      <p class="l-from" id="lFrom"></p>
+      <button class="btn" id="closeLetter" tabindex="-1">Close</button>
+    </article>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
